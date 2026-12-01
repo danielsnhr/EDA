@@ -1,6 +1,8 @@
 # Exploratory Data Analysis (EDA) with SQL
+![SQL Server](https://img.shields.io/badge/SQL_Server-CC2927?style=for-the-badge)
+![T-SQL](https://img.shields.io/badge/T--SQL-0078D4?style=for-the-badge)
 
-> **Summary:** I took the sales data warehouse built in my [SQL Data Warehouse project](#) and explored it with SQL, step by step, to answer basic business questions: what we sell, who buys, how much we earn and what performs best.
+**Summary:** I took the sales data warehouse built in my [SQL Data Warehouse project](https://github.com/danielsnhr/data_warehouse) and explored it with SQL, step by step, to answer basic business questions: what we sell, who buys, how much we earn and what performs best.
 
 **Tools:** SQL Server, T-SQL | **Data:** Gold layer star schema (customers, products, sales) | **Skills:** data profiling, aggregation, joins, window functions
 
@@ -28,7 +30,7 @@
 | [Business questions answered](#business-questions-answered) | The questions this analysis answers |
 | [The data](#the-data) | The three tables used |
 | [Method: dimensions and measures](#method-dimensions-and-measures) | How every column is classified |
-| [Project steps](#project-steps) | The six analysis steps and the SQL used |
+| [Analysis steps](#analysis-steps) | The six analysis steps and the SQL used |
 | [Key findings](#key-findings) | Results and business insights |
 | [Next step](#next-step) | What comes after this project |
 
@@ -61,26 +63,27 @@ Three tables from the warehouse Gold layer (see the [data model](#)):
 
 Every column is classified with two questions, which makes it clear how to analyze it:
 
-| Is it numeric? | Does it make sense to add it up? | Type | Examples |
+| Type | Examples | Is it numeric? | Does it make sense to add it up? | 
 |---|---|---|---|
-| No | n/a | **Dimension** (used to group) | country, category, product name, order date |
-| Yes | No | **Dimension** | customer ID, product key |
-| Yes | Yes | **Measure** (used to calculate) | sales amount, quantity, price, cost |
+| **Dimension** (used to group) | country, category, product name, order date | No | n/a |
+| **Dimension** |  customer ID, product key | Yes | No |
+| **Measure** (used to calculate) | sales amount, quantity, price, cost | Yes | Yes |
 
 Almost every business question is **a measure split by a dimension**, such as *total revenue by category* or *customers by country*.
 
 [↑ Back to menu](#quick-navigation)
 
-## Analysis steps
+## Analysis steps 
+(you can click [here](https://github.com/danielsnhr/EDA/tree/master/02_scripts) to go to the scripts folder)
 
 | # | Step | Goal | SQL used |
 |---|---|---|---|
-| 1 | Database exploration | See what tables and columns exist | `INFORMATION_SCHEMA.TABLES`, `.COLUMNS` |
-| 2 | Dimension exploration | Find unique categories, countries, products | `SELECT DISTINCT` |
-| 3 | Date exploration | Find the time span of the data | `MIN`, `MAX`, `DATEDIFF` |
-| 4 | Measure exploration | Get the key business numbers | `SUM`, `AVG`, `COUNT`, `UNION ALL` |
-| 5 | Magnitude analysis | Compare measures across dimensions | `GROUP BY`, `LEFT JOIN`, `ORDER BY` |
-| 6 | Ranking analysis | Find top and bottom performers | `TOP`, `ROW_NUMBER() OVER` |
+| 1 | [Database exploration](https://github.com/danielsnhr/EDA/blob/master/02_scripts/01_Database_exploration.sql) | See what tables and columns exist | `INFORMATION_SCHEMA.TABLES`, `.COLUMNS` |
+| 2 | [Dimension exploration](https://github.com/danielsnhr/EDA/blob/master/02_scripts/02_Dimensions_exploration.sql) | Find unique categories, countries, products | `SELECT DISTINCT` |
+| 3 | [Date exploration](https://github.com/danielsnhr/EDA/blob/master/02_scripts/03_Date_exploration.sql) | Find the time span of the data | `MIN`, `MAX`, `DATEDIFF` |
+| 4 | [Measure exploration](https://github.com/danielsnhr/EDA/blob/master/02_scripts/04_Measures_exploration.sql) | Get the key business numbers | `SUM`, `AVG`, `COUNT`, `UNION ALL` |
+| 5 | [Magnitude analysis](https://github.com/danielsnhr/EDA/blob/master/02_scripts/05_Magnitud_analysis.sql) | Compare measures across dimensions | `GROUP BY`, `LEFT JOIN`, `ORDER BY` |
+| 6 | [Ranking analysis](https://github.com/danielsnhr/EDA/blob/master/02_scripts/06_Ranking_analysis.sql) | Find top and bottom performers | `TOP`, `ROW_NUMBER() OVER` |
 
 [↑ Back to menu](#quick-navigation)
 
